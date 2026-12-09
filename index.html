@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Shakeeb Khan — Mechanical Design Engineer</title>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/ds-bundle.js"></script>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-bg); }
+a { color: var(--color-accent-300); text-decoration: none; }
+a:hover { color: var(--color-accent-200); }
+@keyframes skScan { 0% { top: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes skBlink { 50% { opacity: 0; } }
+@keyframes skPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes skCue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:relative;overflow-x:clip;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
+
+<header ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s, box-shadow .4s, backdrop-filter .4s">
+  <div style="max-width:1240px;margin:0 auto;padding:14px clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;color:var(--color-text);font-weight:500;font-size:15px;letter-spacing:-0.01em">
+      <span style="width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--color-accent);border-radius:var(--radius-sm);font-size:12px;letter-spacing:.04em;color:var(--color-accent-300)">SK</span>
+      <span>Shakeeb Khan</span>
+    </a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:28px;font-size:14px">
+        <a href="#work" style="color:var(--color-neutral-400)" style-hover="color:var(--color-text)">Work</a>
+        <a href="#experience" style="color:var(--color-neutral-400)" style-hover="color:var(--color-text)">Experience</a>
+        <a href="#skills" style="color:var(--color-neutral-400)" style-hover="color:var(--color-text)">Skills</a>
+        <a href="#credentials" style="color:var(--color-neutral-400)" style-hover="color:var(--color-text)">Credentials</a>
+        <a href="#contact" class="btn btn-primary" style="padding:6px 14px">Contact</a>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <a href="#contact" class="btn btn-primary" style="padding:6px 14px">Contact</a>
+    </sc-if>
+  </div>
+  <div ref="{{ progRef }}" style="position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--color-accent);transform:scaleX(0);transform-origin:left"></div>
+</header>
+
+<section id="top" ref="{{ heroRef }}" style="position:relative;min-height:max(680px, 100vh);display:flex;align-items:center;overflow:hidden">
+  <canvas ref="{{ canvasRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 75%, transparent) 38%, transparent 62%)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none;background:linear-gradient(to bottom, transparent, var(--color-bg))"></div>
+  <div ref="{{ heroContentRef }}" style="position:relative;width:100%;max-width:1240px;margin:0 auto;padding:120px clamp(20px,5vw,64px) 140px;pointer-events:none">
+    <div style="max-width:640px;pointer-events:auto">
+      <div data-reveal="" style="display:inline-flex;align-items:center;gap:10px;padding:5px 12px 5px 10px;border:1px solid var(--color-neutral-800);border-radius:999px;font-size:12px;color:var(--color-neutral-300);background:color-mix(in srgb, var(--color-bg) 70%, transparent);margin-bottom:28px">
+        <span ref="{{ dotRef }}" style="width:7px;height:7px;border-radius:50%;background:var(--color-accent)"></span>
+        <span>Open to opportunities · Jeddah, Saudi Arabia</span>
+      </div>
+      <h1 data-reveal="" data-delay="100" style="font-size:clamp(46px,7.4vw,96px);line-height:.98;letter-spacing:-0.035em;margin:0 0 22px;font-weight:500">Shakeeb<br>Khan</h1>
+      <p data-reveal="" data-delay="200" style="font-size:clamp(19px,2.1vw,25px);line-height:1.35;color:var(--color-neutral-300);margin:0 0 20px;letter-spacing:-0.01em">Mechanical &amp; Sheet Metal Design Engineer.<br>I design <span ref="{{ typedRef }}" style="color:var(--color-accent-300)">switchgear enclosures</span><span ref="{{ caretRef }}" style="display:inline-block;width:2px;height:1em;background:var(--color-accent);margin-left:3px;vertical-align:-0.12em"></span></p>
+      <p data-reveal="" data-delay="300" style="font-size:16px;line-height:1.6;color:var(--color-neutral-400);max-width:52ch;margin:0 0 34px;text-wrap:pretty">Ten years turning concepts into production-ready 3D models, fabrication drawings and BOMs — for panels, cabinets and machinery built across Saudi Arabia, Kuwait, the UAE and India.</p>
+      <div data-reveal="" data-delay="400" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#work" class="btn btn-primary" style="padding:11px 20px;font-size:15px">View selected work <i class="ph ph-arrow-down-right"></i></a>
+        <a href="assets/docs/Shakeeb_Khan_CV.pdf" target="_blank" class="btn btn-ghost" style="padding:11px 18px;font-size:15px"><i class="ph ph-file-arrow-down"></i> Download CV</a>
+      </div>
+    </div>
+    <div data-reveal="" data-delay="550" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px;max-width:640px;margin-top:64px;pointer-events:auto">
+      <div style="display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:1px solid var(--color-accent)">
+        <span style="font-size:30px;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums"><span data-count="10">10</span>+</span>
+        <span style="font-size:12px;color:var(--color-neutral-400)">Years in design</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:1px solid var(--color-neutral-700)">
+        <span style="font-size:30px;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums"><span data-count="6">6</span></span>
+        <span style="font-size:12px;color:var(--color-neutral-400)">Companies</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:1px solid var(--color-neutral-700)">
+        <span style="font-size:30px;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums"><span data-count="4">4</span></span>
+        <span style="font-size:12px;color:var(--color-neutral-400)">Countries</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:1px solid var(--color-neutral-700)">
+        <span style="font-size:30px;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums"><span data-count="3">3</span></span>
+        <span style="font-size:12px;color:var(--color-neutral-400)">SOLIDWORKS certifications</span>
+      </div>
+    </div>
+  </div>
+  <a href="#about" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-500)">
+    <span>Scroll</span>
+    <span style="width:1px;height:40px;background:var(--color-neutral-800);position:relative;overflow:hidden"><span ref="{{ cueRef }}" style="position:absolute;inset:0;background:var(--color-accent)"></span></span>
+  </a>
+</section>
+
+<section id="about" style="padding:clamp(80px,10vw,140px) 0">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+    <figure data-reveal="" style="position:relative;max-width:420px;margin:0">
+      <div style="position:relative;aspect-ratio:4/5;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-md)">
+        <img src="assets/shakeeb.jpg" alt="Portrait of Shakeeb Khan" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.85)">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 40%)"></div>
+        <div ref="{{ scanRef }}" style="position:absolute;left:0;right:0;top:0;height:1px;background:var(--color-accent);box-shadow:0 0 14px 2px color-mix(in srgb, var(--color-accent) 70%, transparent)"></div>
+      </div>
+      <span style="position:absolute;top:-10px;left:-10px;width:22px;height:22px;border-top:1px solid var(--color-accent);border-left:1px solid var(--color-accent)"></span>
+      <span style="position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-top:1px solid var(--color-accent);border-right:1px solid var(--color-accent)"></span>
+      <span style="position:absolute;bottom:-10px;left:-10px;width:22px;height:22px;border-bottom:1px solid var(--color-accent);border-left:1px solid var(--color-accent)"></span>
+      <span style="position:absolute;bottom:-10px;right:-10px;width:22px;height:22px;border-bottom:1px solid var(--color-accent);border-right:1px solid var(--color-accent)"></span>
+      <figcaption style="display:flex;justify-content:space-between;margin-top:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-500)"><span>Shakeeb Khan</span><span>Jeddah · KSA</span></figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>01 — About</div>
+      <h2 data-reveal="" data-delay="80" style="font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-0.025em;margin:0;text-wrap:balance">Design that lives close to the shop floor.</h2>
+      <p data-reveal="" data-delay="160" style="font-size:17px;line-height:1.65;color:var(--color-neutral-300);margin:0;max-width:60ch;text-wrap:pretty">I'm a Mechanical Design Engineer and CAD Draftsman with around ten years in sheet metal engineering, industrial enclosures, switchgear panels, machinery and product development. I model and detail in SOLIDWORKS and AutoCAD — sheet metal, weldments and large assemblies — and program CNC punching and laser cutting in AMADA AP100 and Lantek.</p>
+      <p data-reveal="" data-delay="220" style="font-size:17px;line-height:1.65;color:var(--color-neutral-400);margin:0;max-width:60ch;text-wrap:pretty">Because I work hand-in-hand with fabrication, bending and assembly teams, what I draw is practical to build: correct bend allowances, clean flat patterns, efficient nests and BOMs that procurement can act on.</p>
+      <div data-reveal="" data-delay="280" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+        <span class="tag tag-neutral">English · C2</span>
+        <span class="tag tag-neutral">Hindi · Native</span>
+        <span class="tag tag-neutral">Arabic</span>
+        <span class="tag tag-neutral">Saudi driving licence</span>
+      </div>
+      <div style="margin-top:28px">
+        <div data-reveal="" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-500);margin-bottom:18px">How a part moves through my desk</div>
+        <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px">
+          <sc-for list="{{ process }}" as="s" hint-placeholder-count="5">
+            <div data-reveal="" data-delay="{{ s.delay }}" style="position:relative;display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--color-neutral-800)">
+              <span style="position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--color-accent)"></span>
+              <i class="{{ s.icon }}" style="font-size:22px;color:var(--color-accent-300)"></i>
+              <span style="font-size:14px;font-weight:500">{{ s.title }}</span>
+              <span style="font-size:12px;line-height:1.5;color:var(--color-neutral-400)">{{ s.body }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding:clamp(80px,10vw,140px) 0;background:linear-gradient(to bottom, var(--color-bg), color-mix(in srgb, var(--color-surface) 55%, var(--color-bg)) 30%, var(--color-bg))">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,5vw,72px)">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>02 — Selected work</div>
+        <h2 data-reveal="" data-delay="80" style="font-size:clamp(32px,4.6vw,58px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:15ch;text-wrap:balance">Enclosures and cabinets, drawn to be built.</h2>
+      </div>
+      <p data-reveal="" data-delay="160" style="font-size:14px;color:var(--color-neutral-400);max-width:34ch;margin:0">Scroll through the drawing set — each sheet is plotted in as its project comes up. Click a sheet to enlarge.</p>
+    </div>
+
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:start">
+        <div style="position:sticky;top:96px;height:calc(100vh - 128px);min-height:460px;display:flex;flex-direction:column;justify-content:center;gap:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <div style="display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums"><span data-counter="" style="font-size:30px;font-weight:500;letter-spacing:-0.02em;color:var(--color-accent-300)">01</span><span style="font-size:13px;color:var(--color-neutral-500)">/ 04</span></div>
+            <div style="display:flex;gap:6px;flex:1;max-width:240px">
+              <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+                <span data-seg="" style="flex:1;height:2px;border-radius:2px;background:var(--color-neutral-800);transition:background .5s"></span>
+              </sc-for>
+            </div>
+          </div>
+          <div ref="{{ viewerRef }}" onClick="{{ openActive }}" style="position:relative;width:100%;aspect-ratio:4/3;max-height:calc(100vh - 220px);cursor:zoom-in;border-radius:var(--radius-md);overflow:hidden;background:var(--color-neutral-200);box-shadow:var(--shadow-md)">
+            <sc-for list="{{ projects }}" as="p" hint-placeholder-count="1">
+              <div data-sheet="" style="position:absolute;inset:0;opacity:0;background:var(--color-neutral-200)">
+                <img src="{{ p.main }}" alt="{{ p.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:40px 36px 56px;mix-blend-mode:multiply">
+              </div>
+            </sc-for>
+            <div data-wipe="" style="position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--color-accent);box-shadow:0 0 18px 3px color-mix(in srgb, var(--color-accent) 70%, transparent);opacity:0;z-index:5;pointer-events:none"></div>
+            <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none;z-index:6"></div>
+            <div style="position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-700);z-index:6;pointer-events:none"><i class="ph ph-magnifying-glass-plus" style="font-size:13px"></i>Click to enlarge</div>
+            <div style="position:absolute;right:8px;bottom:8px;display:flex;border-top:1px solid var(--color-neutral-400);border-left:1px solid var(--color-neutral-400);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-800);z-index:6;pointer-events:none">
+              <span data-dwg="" style="padding:6px 12px;border-right:1px solid var(--color-neutral-400)">DWG SK-01</span>
+              <span style="padding:6px 12px;border-right:1px solid var(--color-neutral-400)">ISO · SOLIDWORKS</span>
+              <span style="padding:6px 12px">Sheet <span data-sheetno="">1</span> of 4</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+            <div data-step="" style="min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px 0;transition:opacity .6s cubic-bezier(.2,.7,.2,1)">
+              <span style="font-size:clamp(64px,7vw,96px);line-height:.9;font-weight:500;letter-spacing:-0.04em;color:transparent;-webkit-text-stroke:1px var(--color-accent)">{{ p.num }}</span>
+              <h3 style="font-size:clamp(26px,2.6vw,36px);letter-spacing:-0.02em;margin:0">{{ p.title }}</h3>
+              <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-500)">{{ p.sub }}</span>
+              <p style="font-size:16px;line-height:1.65;color:var(--color-neutral-300);margin:0;max-width:48ch;text-wrap:pretty">{{ p.desc }}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+                <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="4"><span class="tag tag-outline">{{ f }}</span></sc-for>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <sc-for list="{{ p.thumbs }}" as="th" hint-placeholder-count="2">
+                  <div onClick="{{ th.open }}" style="width:84px;height:62px;cursor:zoom-in;background:var(--color-neutral-300);border-radius:var(--radius-sm);overflow:hidden;opacity:.85;transition:opacity .3s, transform .3s" style-hover="opacity:1;transform:translateY(-3px)">
+                    <img src="{{ th.src }}" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px;mix-blend-mode:multiply">
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:72px">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+          <article style="display:flex;flex-direction:column;gap:20px">
+            <div onClick="{{ p.openMain }}" style="position:relative;cursor:zoom-in;background:var(--color-neutral-200);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-md)">
+              <img src="{{ p.main }}" alt="{{ p.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24px 24px 40px;mix-blend-mode:multiply">
+              <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none"></div>
+              <span style="position:absolute;right:8px;bottom:8px;padding:5px 10px;border-top:1px solid var(--color-neutral-400);border-left:1px solid var(--color-neutral-400);font-size:10px;letter-spacing:.1em;color:var(--color-neutral-800)">{{ p.dwg }}</span>
+            </div>
+            <span style="font-size:56px;line-height:.9;font-weight:500;color:transparent;-webkit-text-stroke:1px var(--color-accent)">{{ p.num }}</span>
+            <h3 style="font-size:26px;letter-spacing:-0.02em;margin:0">{{ p.title }}</h3>
+            <p style="font-size:15px;line-height:1.65;color:var(--color-neutral-300);margin:0">{{ p.desc }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="4"><span class="tag tag-outline">{{ f }}</span></sc-for>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div style="margin-top:clamp(96px,11vw,160px)">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h3 data-reveal="" style="font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;margin:0;max-width:20ch">Fabricated products &amp; panels</h3>
+          <p data-reveal="" data-delay="80" style="font-size:14px;color:var(--color-neutral-400);margin:0;max-width:46ch">Racks, cabinets, machinery and large enclosures. Filter by type, hover to inspect, click to enlarge.</p>
+        </div>
+        <div data-reveal="" data-delay="140" style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+            <button onClick="{{ c.select }}" class="{{ c.cls }}" style="padding:6px 14px;font-size:13px;gap:8px">{{ c.label }}<span style="font-size:11px;color:var(--color-neutral-500);font-variant-numeric:tabular-nums">{{ c.count }}</span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div ref="{{ prodGridRef }}" style="position:relative;height:420px;margin-top:20px;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none">
+        <div style="position:absolute;left:50%;top:58%;width:min(96%, 1000px);aspect-ratio:3/1;transform:translate(-50%,-50%) rotateX(80deg);border:1px solid var(--color-neutral-800);border-radius:50%;pointer-events:none"></div>
+        <div style="position:absolute;left:50%;top:58%;width:min(78%, 820px);aspect-ratio:3/1;transform:translate(-50%,-50%) rotateX(80deg);border:1px dashed color-mix(in srgb, var(--color-accent) 45%, transparent);border-radius:50%;pointer-events:none"></div>
+        <div style="position:absolute;inset:0;transform-style:preserve-3d">
+          <sc-for list="{{ products }}" as="it" hint-placeholder-count="9">
+            <figure data-ring-card="" data-tilt="" data-name="{{ it.name }}" data-cat="{{ it.cat }}" style="position:absolute;left:50%;top:46%;width:220px;margin:0;will-change:transform,opacity">
+              <div data-tilt-inner="" onClick="{{ it.open }}" style="position:relative;cursor:zoom-in;aspect-ratio:4/5;background:var(--color-neutral-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 0 0 1px var(--color-accent-700), 0 18px 46px color-mix(in srgb, var(--color-accent) 45%, transparent), 0 0 32px color-mix(in srgb, var(--color-accent) 30%, transparent);will-change:transform" style-hover="box-shadow:0 0 0 1px var(--color-accent), 0 22px 56px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 0 48px color-mix(in srgb, var(--color-accent) 50%, transparent)">
+                <img src="{{ it.src }}" alt="{{ it.name }}" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:34px 20px 24px;mix-blend-mode:multiply;pointer-events:none">
+                <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none"></div>
+                <div style="position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;padding:7px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-700);pointer-events:none"><span>{{ it.code }}</span><span>{{ it.cat }}</span></div>
+                <div data-glare="" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), color-mix(in srgb, var(--color-neutral-100) 70%, transparent), transparent 55%)"></div>
+              </div>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:12px">
+        <button class="btn btn-ghost btn-icon" onClick="{{ ringPrev }}" aria-label="Previous"><i class="ph ph-arrow-left"></i></button>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:200px;text-align:center">
+          <span data-ring-name="" style="font-size:18px;font-weight:500;letter-spacing:-0.01em">WHCP Panel, large</span>
+          <span data-ring-cat="" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-300)">Enclosures</span>
+        </div>
+        <button class="btn btn-ghost btn-icon" onClick="{{ ringNext }}" aria-label="Next"><i class="ph ph-arrow-right"></i></button>
+      </div>
+      <p style="text-align:center;font-size:12px;color:var(--color-neutral-500);margin:14px 0 0">Drag to spin · hover to pause · click a sheet to enlarge</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="padding:clamp(80px,10vw,140px) 0">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:18px;position:sticky;top:110px">
+      <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>03 — Experience</div>
+      <h2 data-reveal="" data-delay="80" style="font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-0.03em;margin:0;text-wrap:balance">A decade across four countries.</h2>
+      <p data-reveal="" data-delay="160" style="font-size:15px;line-height:1.6;color:var(--color-neutral-400);margin:0;max-width:40ch">From flat patterns and nesting on the punching floor in Manesar to full enclosure design in Jeddah.</p>
+      <div data-reveal="" data-delay="220" style="display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;letter-spacing:.12em;color:var(--color-neutral-400)">
+        <span>IND</span><i class="ph ph-arrow-right" style="color:var(--color-accent)"></i><span>UAE</span><i class="ph ph-arrow-right" style="color:var(--color-accent)"></i><span>KWT</span><i class="ph ph-arrow-right" style="color:var(--color-accent)"></i><span style="color:var(--color-accent-300)">KSA</span>
+      </div>
+    </div>
+    <div ref="{{ tlRef }}" style="position:relative;padding-left:36px">
+      <div style="position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--color-neutral-800)"></div>
+      <div ref="{{ tlFillRef }}" style="position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--color-accent);transform:scaleY(0);transform-origin:top;box-shadow:0 0 8px var(--color-accent)"></div>
+      <div style="display:flex;flex-direction:column;gap:44px">
+        <sc-for list="{{ experience }}" as="e" hint-placeholder-count="6">
+          <div data-reveal="" style="position:relative;display:flex;flex-direction:column;gap:6px">
+            <span data-node="" style="position:absolute;left:-36px;top:5px;width:11px;height:11px;border-radius:50%;border:1px solid var(--color-accent);background:var(--color-bg);transition:background .4s, box-shadow .4s"></span>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-500)">
+              <span>{{ e.period }}</span><span style="color:var(--color-accent-300)">{{ e.cc }}</span>
+            </div>
+            <h3 style="font-size:22px;letter-spacing:-0.015em;margin:2px 0 0">{{ e.role }}</h3>
+            <span style="font-size:14px;color:var(--color-neutral-300)">{{ e.co }} · {{ e.loc }}</span>
+            <p style="font-size:15px;line-height:1.6;color:var(--color-neutral-400);margin:6px 0 0;max-width:58ch;text-wrap:pretty">{{ e.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,100px);overflow:hidden">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:48px">
+      <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>04 — Skills &amp; tools</div>
+      <h2 data-reveal="" data-delay="80" style="font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-0.03em;margin:0;max-width:18ch;text-wrap:balance">From the model to the machine program.</h2>
+    </div>
+  </div>
+  <div style="position:relative;padding:22px 0;margin-bottom:56px;-webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)">
+    <div ref="{{ marqRef }}" style="display:flex;width:max-content;will-change:transform">
+      <sc-for list="{{ tools }}" as="t" hint-placeholder-count="10">
+        <span style="display:flex;align-items:center;gap:36px;padding-right:36px;font-size:clamp(28px,4vw,52px);font-weight:500;letter-spacing:-0.025em;color:var(--color-neutral-600);white-space:nowrap">{{ t }}<span style="width:9px;height:9px;border:1px solid var(--color-accent);transform:rotate(45deg)"></span></span>
+      </sc-for>
+      <sc-for list="{{ tools }}" as="t" hint-placeholder-count="10">
+        <span style="display:flex;align-items:center;gap:36px;padding-right:36px;font-size:clamp(28px,4vw,52px);font-weight:500;letter-spacing:-0.025em;color:var(--color-neutral-600);white-space:nowrap">{{ t }}<span style="width:9px;height:9px;border:1px solid var(--color-accent);transform:rotate(45deg)"></span></span>
+      </sc-for>
+    </div>
+  </div>
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px">
+    <sc-for list="{{ skills }}" as="g" hint-placeholder-count="3">
+      <div data-reveal="" data-delay="{{ g.delay }}" class="card" style="display:flex;flex-direction:column;gap:16px;padding:26px;transition:box-shadow .35s, transform .35s" style-hover="box-shadow:var(--shadow-lg);transform:translateY(-4px)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <i class="{{ g.icon }}" style="font-size:28px;color:var(--color-accent)"></i>
+          <span style="font-size:11px;letter-spacing:.14em;color:var(--color-neutral-500)">{{ g.n }}</span>
+        </div>
+        <h4 style="font-size:19px;margin:0">{{ g.title }}</h4>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.45;color:var(--color-neutral-300)"><span style="flex:none;width:5px;height:5px;background:var(--color-accent-400);transform:translateY(-2px)"></span><span>{{ s }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="credentials" style="padding:clamp(60px,8vw,110px) 0 clamp(80px,10vw,140px)">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:48px">
+      <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>05 — Credentials</div>
+      <h2 data-reveal="" data-delay="80" style="font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-0.03em;margin:0;max-width:18ch;text-wrap:balance">Certified by Dassault Systèmes.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
+      <sc-for list="{{ certs }}" as="c" hint-placeholder-count="4">
+        <div data-reveal="" data-delay="{{ c.delay }}" style="position:relative;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--radius-lg);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .35s, transform .35s" style-hover="box-shadow:0 0 0 1px var(--color-accent), 0 16px 40px rgba(0,0,0,.5);transform:translateY(-4px)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <span style="font-size:28px;font-weight:500;letter-spacing:-0.02em;color:var(--color-accent-300)">{{ c.abbr }}</span>
+            <i class="{{ c.icon }}" style="font-size:26px;color:var(--color-accent)"></i>
+          </div>
+          <span style="font-size:16px;font-weight:500;line-height:1.3">{{ c.title }}</span>
+          <span style="font-size:13px;color:var(--color-neutral-400)">{{ c.issuer }}</span>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--color-neutral-800)">
+            <div style="display:flex;flex-direction:column;gap:2px;font-size:11px;letter-spacing:.08em;color:var(--color-neutral-500)"><span>{{ c.meta1 }}</span><span>{{ c.meta2 }}</span></div>
+            <sc-if value="{{ c.href }}" hint-placeholder-val="{{ true }}">
+              <a href="{{ c.href }}" target="_blank" style="display:flex;align-items:center;gap:4px;font-size:13px">View <i class="ph ph-arrow-up-right"></i></a>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="position:relative;padding:clamp(90px,12vw,170px) 0 60px;overflow:hidden;background:radial-gradient(80% 70% at 15% 100%, color-mix(in srgb, var(--color-section) 70%, transparent), transparent 70%)">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+    <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300);margin-bottom:22px"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>06 — Contact</div>
+    <h2 data-reveal="" data-delay="80" style="font-size:clamp(40px,7vw,96px);line-height:.98;letter-spacing:-0.04em;margin:0 0 36px;max-width:13ch">Let's build something manufacturable.</h2>
+    <p data-reveal="" data-delay="160" style="font-size:17px;line-height:1.6;color:var(--color-neutral-300);max-width:52ch;margin:0 0 40px">Open to Mechanical Design, Sheet Metal Design and CAD roles in industrial equipment, enclosures and fabricated products — in Saudi Arabia or internationally.</p>
+    <a data-reveal="" data-delay="220" href="mailto:shakeebkhan0193@gmail.com" style="display:inline-flex;align-items:center;gap:14px;font-size:clamp(20px,3vw,34px);letter-spacing:-0.02em;color:var(--color-text);padding-bottom:8px;border-bottom:1px solid var(--color-accent)" style-hover="color:var(--color-accent-300)">shakeebkhan0193@gmail.com <i class="ph ph-arrow-up-right" style="color:var(--color-accent)"></i></a>
+    <div data-reveal="" data-delay="280" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:56px;max-width:820px">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-500)">Saudi Arabia</span><a href="tel:+966561852614" style="color:var(--color-text);font-size:16px">+966 56 185 2614</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-500)">India</span><a href="tel:+917309054038" style="color:var(--color-text);font-size:16px">+91 73090 54038</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-500)">Based in</span><span style="font-size:16px">Jeddah, Saudi Arabia</span></div>
+    </div>
+    <div data-reveal="" data-delay="340" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:48px">
+      <a href="mailto:shakeebkhan0193@gmail.com" class="btn btn-primary" style="padding:11px 20px;font-size:15px"><i class="ph ph-envelope-simple"></i> Email me</a>
+      <a href="assets/docs/Shakeeb_Khan_CV.pdf" target="_blank" class="btn btn-ghost" style="padding:11px 18px;font-size:15px"><i class="ph ph-file-arrow-down"></i> Download CV</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:clamp(80px,10vw,140px);padding-top:22px;font-size:12px;color:var(--color-neutral-500);background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent) top / 100% 1px no-repeat">
+      <span>© 2026 Shakeeb Khan · Mechanical Design Engineer</span>
+      <a href="#top" style="display:flex;align-items:center;gap:6px;color:var(--color-neutral-400)">Back to top <i class="ph ph-arrow-up"></i></a>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLb }}" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:color-mix(in srgb, var(--color-bg) 90%, transparent);backdrop-filter:blur(8px);cursor:zoom-out">
+    <figure style="margin:0;width:100%;max-width:1100px;display:flex;flex-direction:column;gap:14px">
+      <div style="position:relative;background:var(--color-neutral-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-lg);height:min(76vh, 760px)">
+        <img src="{{ lb.src }}" alt="{{ lb.title }}" style="width:100%;height:100%;object-fit:contain;padding:28px;mix-blend-mode:multiply">
+        <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none"></div>
+      </div>
+      <figcaption style="display:flex;justify-content:space-between;gap:16px;margin:0;font-size:14px;color:var(--color-text)"><span>{{ lb.title }}</span><span style="color:var(--color-neutral-400)">{{ lb.sub }} · Esc to close</span></figcaption>
+    </figure>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroAnimation&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;motionSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.25,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;unit&quot;:&quot;×&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;revealOnScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;cursorReadout&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { lb: null, cat: 'All', wide: typeof window === 'undefined' ? true : window.innerWidth > 820 };
+  rootRef = React.createRef(); canvasRef = React.createRef(); heroRef = React.createRef(); heroContentRef = React.createRef();
+  typedRef = React.createRef(); caretRef = React.createRef(); progRef = React.createRef(); navRef = React.createRef();
+  tlRef = React.createRef(); tlFillRef = React.createRef(); marqRef = React.createRef(); scanRef = React.createRef();
+  dotRef = React.createRef(); cueRef = React.createRef(); viewerRef = React.createRef(); prodGridRef = React.createRef();
+  activeWork = -1;
+  cleanups = [];
+
+  componentDidMount() {
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const css = (el, a) => { if (el && !this.reduced) el.style.animation = a; };
+    css(this.scanRef.current, 'skScan 4.5s cubic-bezier(.6,0,.4,1) infinite');
+    css(this.caretRef.current, 'skBlink 1s steps(1) infinite');
+    css(this.dotRef.current, 'skPulse 2s ease-out infinite');
+    css(this.cueRef.current, 'skCue 2.2s cubic-bezier(.6,0,.4,1) infinite');
+    this.initCanvas(); this.initTyped(); this.initReveal(); this.initScroll(); this.initMarquee(); this.initTilt(); this.initRing();
+    const onKey = e => { if (e.key === 'Escape') this.setState({ lb: null }); };
+    const onResize = () => { const w = window.innerWidth > 820; if (w !== this.state.wide) this.setState({ wide: w }); };
+    window.addEventListener('keydown', onKey); window.addEventListener('resize', onResize);
+    this.cleanups.push(() => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); });
+  }
+  componentDidUpdate() { this.updateWork(); }
+  updateWork() {
+    const root = this.rootRef.current; if (!root || !this.projectsData) return;
+    const steps = [...root.querySelectorAll('[data-step]')]; if (!steps.length) return;
+    const sheets = [...root.querySelectorAll('[data-sheet]')];
+    if (sheets[0] !== this._sheet0) { this._sheet0 = sheets[0]; this.activeWork = -1; }
+    const line = window.innerHeight * .5; let i = 0;
+    steps.forEach((s, j) => { if (s.getBoundingClientRect().top < line) i = j; });
+    if (i === this.activeWork) return;
+    const prev = this.activeWork, first = prev === -1, ease = 'cubic-bezier(.65,0,.25,1)';
+    this.activeWork = i;
+    sheets.forEach((s, j) => {
+      if (j === i) {
+        s.style.zIndex = '2'; s.style.opacity = '1';
+        if (!first && !this.reduced) {
+          s.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 900, easing: ease });
+          const im = s.querySelector('img'); if (im) im.animate([{ transform: 'scale(1.08)', filter: 'blur(4px)' }, { transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 1100, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        }
+      } else if (j === prev) { s.style.zIndex = '1'; setTimeout(() => { if (this.activeWork !== j) s.style.opacity = '0'; }, 900); }
+      else { s.style.zIndex = '0'; s.style.opacity = '0'; }
+    });
+    const wipe = root.querySelector('[data-wipe]');
+    if (wipe && !first && !this.reduced) wipe.animate([{ left: '0%', opacity: 1 }, { left: '100%', opacity: 1, offset: .94 }, { left: '100%', opacity: 0 }], { duration: 900, easing: ease });
+    root.querySelectorAll('[data-counter]').forEach(el => { el.textContent = String(i + 1).padStart(2, '0'); });
+    root.querySelectorAll('[data-sheetno]').forEach(el => { el.textContent = String(i + 1); });
+    root.querySelectorAll('[data-dwg]').forEach(el => { el.textContent = this.projectsData[i].dwg; });
+    root.querySelectorAll('[data-seg]').forEach((el, j) => { el.style.background = j <= i ? 'var(--color-accent)' : 'var(--color-neutral-800)'; });
+    steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : '.28'; });
+  }
+  initTilt() {
+    const g = this.prodGridRef.current; if (!g || this.reduced) return;
+    let cur = null; const E = 'cubic-bezier(.2,.7,.2,1)';
+    const reset = c => {
+      if (!c) return; c.style.transition = 'transform .7s ' + E; c.style.transform = '';
+      const gl = c.querySelector('[data-glare]'); if (gl) gl.style.opacity = '0';
+      const im = c.querySelector('img'); if (im) { im.style.transition = 'transform .7s ' + E; im.style.transform = ''; }
+    };
+    const move = e => {
+      const c = e.target.closest ? e.target.closest('[data-tilt-inner]') : null;
+      if (c !== cur) { reset(cur); cur = c; } if (!c) return;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      c.style.transition = 'transform .15s ease-out';
+      c.style.transform = `perspective(900px) rotateY(${px * 16}deg) rotateX(${-py * 16}deg) translateY(-6px)`;
+      const gl = c.querySelector('[data-glare]'); if (gl) { gl.style.opacity = '1'; gl.style.setProperty('--gx', (px + .5) * 100 + '%'); gl.style.setProperty('--gy', (py + .5) * 100 + '%'); }
+      const im = c.querySelector('img'); if (im) { im.style.transition = 'transform .15s ease-out'; im.style.transform = `translate(${px * -14}px, ${py * -14}px) scale(1.06)`; }
+    };
+    const leave = () => { reset(cur); cur = null; };
+    g.addEventListener('pointermove', move); g.addEventListener('pointerleave', leave);
+    this.cleanups.push(() => { g.removeEventListener('pointermove', move); g.removeEventListener('pointerleave', leave); });
+  }
+  animateGrid() {
+    const g = this.prodGridRef.current; if (!g || this.reduced) return;
+    this.ringKick = -7;
+    [...g.querySelectorAll('[data-tilt-inner]')].forEach((el, i) => el.animate(
+      [{ opacity: 0, transform: 'translateY(40px) scale(.85)' }, { opacity: 1, transform: 'none' }],
+      { duration: 700, delay: i * 55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+  }
+  ringStep(dir) {
+    const st = this.prodGridRef.current; if (!st) return;
+    const n = st.querySelectorAll('[data-ring-card]').length; if (!n) return;
+    const step = 360 / n, base = this.ringTarget != null ? this.ringTarget : Math.round(this.ringAngle / step) * step;
+    this.ringTarget = base - dir * step;
+  }
+  initRing() {
+    const st = this.prodGridRef.current, root = this.rootRef.current; if (!st || !root) return;
+    this.ringAngle = 0; this.ringTarget = null; this.ringKick = 0;
+    let vel = 0, drag = null, hover = false, raf, last = performance.now(), front = null;
+    const down = e => { if (e.button) return; drag = { x: e.clientX, a: this.ringAngle, lx: e.clientX, lt: performance.now() }; this.dragMoved = false; this.ringTarget = null; };
+    const mv = e => {
+      if (!drag) return; const dx = e.clientX - drag.x, now = performance.now();
+      if (Math.abs(dx) > 5) { this.dragMoved = true; st.style.cursor = 'grabbing'; }
+      vel = (e.clientX - drag.lx) * .25 / (Math.max(16, now - drag.lt) / 16.67); drag.lx = e.clientX; drag.lt = now;
+      this.ringAngle = drag.a + dx * .25;
+    };
+    const up = () => { if (!drag) return; drag = null; st.style.cursor = 'grab'; setTimeout(() => { this.dragMoved = false; }, 0); };
+    const en = () => { hover = true; }, lv = () => { hover = false; };
+    st.addEventListener('pointerdown', down); window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+    st.addEventListener('pointerenter', en); st.addEventListener('pointerleave', lv);
+    const frame = now => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(50, now - last) / 16.67; last = now;
+      const cards = [...st.querySelectorAll('[data-ring-card]')], n = cards.length; if (!n) return;
+      const W = st.clientWidth, cw = Math.max(150, Math.min(220, W * .3)), step = 360 / n;
+      const R = n === 1 ? 0 : Math.min(W * .4, Math.max(cw * .9, cw * .6 / Math.tan(Math.PI / n)));
+      st.style.height = Math.round(cw * 1.25 + 150) + 'px';
+      if (this.ringKick) { vel += this.ringKick; this.ringKick = 0; this.ringTarget = null; }
+      if (!drag) {
+        if (this.ringTarget != null) { const d = this.ringTarget - this.ringAngle; this.ringAngle += d * .1 * dt; vel = 0; if (Math.abs(d) < .05) this.ringTarget = null; }
+        else { const auto = hover || this.reduced ? 0 : -.3 * this.speed(); vel += (auto - vel) * .035 * dt; this.ringAngle += vel * dt; }
+      }
+      let best = -2, bi = 0;
+      cards.forEach((c, i) => {
+        const th = (i * step + this.ringAngle) * Math.PI / 180, sn = Math.sin(th), co = Math.cos(th);
+        c.style.width = cw + 'px';
+        c.style.transform = `translate(-50%,-50%) translate3d(${sn * R}px,0,${(co - 1) * R * .9}px) rotateY(${sn * -28}deg)`;
+        c.style.opacity = String(.22 + .78 * Math.pow((co + 1) / 2, 1.6));
+        c.style.pointerEvents = co > .3 ? 'auto' : 'none';
+        if (co > best) { best = co; bi = i; }
+      });
+      if (cards[bi] !== front) {
+        front = cards[bi];
+        root.querySelectorAll('[data-ring-name]').forEach(el => { el.textContent = front.dataset.name; });
+        root.querySelectorAll('[data-ring-cat]').forEach(el => { el.textContent = front.dataset.cat; });
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    this.cleanups.push(() => { cancelAnimationFrame(raf); st.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); st.removeEventListener('pointerenter', en); st.removeEventListener('pointerleave', lv); });
+  }
+  componentWillUnmount() { this.cleanups.forEach(f => f()); }
+  speed() { return this.props.motionSpeed ?? 1; }
+
+  box(x0, x1, y0, y1, z0, z1) {
+    const p = [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+    return [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].map(([a,b]) => [p[a], p[b]]);
+  }
+  rectZ(x0, x1, y0, y1, z) { return [[[x0,y0,z],[x1,y0,z]],[[x1,y0,z],[x1,y1,z]],[[x1,y1,z],[x0,y1,z]],[[x0,y1,z],[x0,y0,z]]]; }
+  buildEdges() {
+    const E = [...this.box(-.6,.6,-1,1,-.4,.4), ...this.box(-.55,.55,-1.12,-1,-.35,.35), ...this.box(-.68,.68,1,1.06,-.48,.48),
+      ...this.rectZ(-.56,-.02,-.94,.94,.4), ...this.rectZ(.02,.56,-.94,.94,.4), ...this.rectZ(-.46,-.12,.2,.75,.4), ...this.rectZ(.12,.46,.2,.75,.4)];
+    for (let y = -.8; y <= -.39; y += .08) { E.push([[-.46,y,.4],[-.12,y,.4]]); E.push([[.12,y,.4],[.46,y,.4]]); }
+    E.push([[-.07,-.12,.4],[-.07,.1,.4]], [[.07,-.12,.4],[.07,.1,.4]]);
+    for (let y = .45; y <= .81; y += .07) E.push([[.6,y,-.25],[.6,y,.25]]);
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sz]) => { const x = sx*.5, z = sz*.32; E.push([[x,1.06,z],[x,1.16,z]], [[x-.04,1.16,z],[x+.04,1.16,z]]); });
+    return E;
+  }
+
+  initCanvas() {
+    const cv = this.canvasRef.current, hero = this.heroRef.current; if (!cv || !hero) return;
+    const ctx = cv.getContext('2d');
+    const cs = getComputedStyle(document.documentElement);
+    const v = (n, f) => (cs.getPropertyValue(n).trim() || f);
+    const C = { acc: v('--color-accent','#9184d9'), a3: v('--color-accent-300','#d2cefd'), a4: v('--color-accent-400','#b5abfc'), n5: v('--color-neutral-500','#9397ab'), n6: v('--color-neutral-600','#75798c'), n7: v('--color-neutral-700','#595d6c'), n8: v('--color-neutral-800','#3f424d'), bg: v('--color-bg','#161826') };
+    let W = 0, H = 0, dpr = 1;
+    const resize = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+    resize();
+    const ro = new ResizeObserver(resize); ro.observe(cv);
+    let mouse = null; const sm = { x: .5, y: .5 };
+    const mm = e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const ml = () => { mouse = null; };
+    hero.addEventListener('mousemove', mm); hero.addEventListener('mouseleave', ml);
+    let visible = true;
+    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(hero);
+    const E = this.buildEdges(), N = E.length;
+    const FP = [[-.9,-1.2],[.9,-1.2],[.9,-.7],[1,-.6],[1.4,-.6],[1.4,.6],[1,.6],[.9,.7],[.9,1.2],[-.9,1.2],[-.9,.7],[-1,.6],[-1.4,.6],[-1.4,-.6],[-1,-.6],[-.9,-.7]];
+    const segs = FP.map((p, i) => { const q = FP[(i + 1) % FP.length]; return { p, q, l: Math.hypot(q[0]-p[0], q[1]-p[1]) }; });
+    const L = segs.reduce((a, s) => a + s.l, 0);
+    let t = this.reduced ? 6 : 0, last = performance.now(), raf;
+    const clamp = x => Math.max(0, Math.min(1, x));
+    const label = (txt, x, y, col, align) => {
+      ctx.font = '500 11px Inter, system-ui, sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+      const w = ctx.measureText(txt).width + 10, bx = align === 'left' ? x - 5 : x - w / 2;
+      ctx.fillStyle = C.bg; ctx.fillRect(bx, y - 8, w, 16); ctx.fillStyle = col; ctx.fillText(txt, x, y);
+    };
+    const frame = now => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (!visible) return;
+      const on = this.props.heroAnimation ?? true;
+      if (on && !this.reduced) t += dt * this.speed();
+      const wide = W > 900;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const tx = mouse ? mouse.x / W : .5, ty = mouse ? mouse.y / H : .5;
+      sm.x += (tx - sm.x) * .05; sm.y += (ty - sm.y) * .05;
+      const fx = W * (wide ? .7 : .55);
+      // drafting grid, masked to a soft radial field
+      ctx.save();
+      const ox = (sm.x - .5) * -16, oy = (sm.y - .5) * -16;
+      [[28, C.n8, .45], [140, C.n7, .5]].forEach(([st, col, al]) => {
+        ctx.strokeStyle = col; ctx.globalAlpha = al; ctx.lineWidth = 1; ctx.beginPath();
+        for (let x = ((ox % st) + st) % st; x < W; x += st) { ctx.moveTo(Math.round(x) + .5, 0); ctx.lineTo(Math.round(x) + .5, H); }
+        for (let y = ((oy % st) + st) % st; y < H; y += st) { ctx.moveTo(0, Math.round(y) + .5); ctx.lineTo(W, Math.round(y) + .5); }
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-in';
+      const g = ctx.createRadialGradient(fx, H * .5, 0, fx, H * .5, Math.max(W, H) * .55);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+      // isometric enclosure wireframe
+      const cx = fx + (sm.x - .5) * 24, cy = H * .5 + (sm.y - .5) * 14;
+      const s = Math.min(W * (wide ? .12 : .22), H * .2);
+      const a = .65 + t * .22 + (sm.x - .5) * .5, b = .36 + (sm.y - .5) * .2;
+      const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      const P = ([x, y, z]) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca; const y2 = y * cb - z1 * sb, z2 = y * sb + z1 * cb; const f = 6 / (6 - z2); return [cx + x1 * s * f, cy - y2 * s * f]; };
+      ctx.save(); ctx.globalAlpha = wide ? 1 : .32;
+      const dp = clamp(t / 3.4), K = 5;
+      ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.strokeStyle = C.acc; ctx.shadowColor = C.acc; ctx.shadowBlur = 10;
+      ctx.beginPath(); let tip = null;
+      E.forEach((e, i) => {
+        const p = clamp((dp * (N + K) - i) / K); if (p <= 0) return;
+        const A = P(e[0]), B = P(e[1]); const ex = A[0] + (B[0] - A[0]) * p, ey = A[1] + (B[1] - A[1]) * p;
+        ctx.moveTo(A[0], A[1]); ctx.lineTo(ex, ey); if (p < 1) tip = [ex, ey];
+      });
+      ctx.stroke(); ctx.shadowBlur = 0;
+      if (tip) { ctx.fillStyle = C.a3; ctx.beginPath(); ctx.arc(tip[0], tip[1], 2.5, 0, 7); ctx.fill(); }
+      const k = clamp((t - 3.4) / .8);
+      if (k > 0) {
+        ctx.globalAlpha = (wide ? 1 : .32) * k;
+        ctx.fillStyle = C.a3;
+        this.box(-.6,.6,-1,1,-.4,.4).forEach(e => { const A = P(e[0]); ctx.fillRect(A[0] - 2, A[1] - 2, 4, 4); });
+        ctx.strokeStyle = C.a4; ctx.lineWidth = 1; ctx.globalAlpha *= .8;
+        const dim = (p1, p2, exts, txt) => {
+          const A = P(p1), B = P(p2); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]);
+          exts.forEach(([u, w]) => { const U = P(u), V = P(w); ctx.moveTo(U[0], U[1]); ctx.lineTo(V[0], V[1]); });
+          [A, B].forEach(([x, y]) => { ctx.moveTo(x - 4, y + 4); ctx.lineTo(x + 4, y - 4); });
+          ctx.stroke(); label(txt, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, C.a3);
+        };
+        dim([-.6,-1.34,.4], [.6,-1.34,.4], [[[-.6,-1.14,.4],[-.6,-1.4,.4]], [[.6,-1.14,.4],[.6,-1.4,.4]]], '1200');
+        dim([.86,-1,.4], [.86,1,.4], [[[.64,-1,.4],[.92,-1,.4]], [[.64,1,.4],[.92,1,.4]]], '2000');
+        dim([.6,-1.34,.4], [.6,-1.34,-.4], [[[.6,-1.14,-.4],[.6,-1.4,-.4]]], '800');
+        ctx.globalAlpha = (wide ? 1 : .32) * k;
+        const deg = ((a * 180 / Math.PI) % 360).toFixed(1);
+        label('SK-ENC-001  ·  ISO  ·  ROT ' + deg + '°', cx - s * 1.1, cy - s * 1.75, C.n5, 'left');
+      }
+      ctx.restore();
+      // laser-cut flat pattern
+      if (wide) {
+        const px = W * .9, py = H * .8, ps = Math.min(W * .035, 44);
+        const M = ([x, y]) => [px + x * ps, py + y * ps];
+        ctx.save(); ctx.lineWidth = 1;
+        ctx.strokeStyle = C.n6; ctx.setLineDash([3, 4]); ctx.beginPath();
+        FP.forEach((p, i) => { const q = M(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.stroke();
+        ctx.strokeStyle = C.n7; ctx.setLineDash([6, 3, 1, 3]); ctx.beginPath();
+        [[[-.9,-.7],[.9,-.7]], [[-.9,.7],[.9,.7]], [[1,-.6],[1,.6]], [[-1,-.6],[-1,.6]]].forEach(([u, w]) => { const U = M(u), V = M(w); ctx.moveTo(U[0], U[1]); ctx.lineTo(V[0], V[1]); });
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = C.n6; [[-.55,-.35],[.55,-.35],[-.55,.35],[.55,.35]].forEach(h => { const q = M(h); ctx.beginPath(); ctx.arc(q[0], q[1], ps * .07, 0, 7); ctx.stroke(); });
+        const u = (t * .09) % 1; let d = u * L, head = null;
+        ctx.strokeStyle = C.acc; ctx.lineWidth = 1.4; ctx.shadowColor = C.acc; ctx.shadowBlur = 8; ctx.beginPath();
+        const st = M(FP[0]); ctx.moveTo(st[0], st[1]);
+        for (const sg of segs) { const A = M(sg.p), B = M(sg.q); if (d >= sg.l) { ctx.lineTo(B[0], B[1]); d -= sg.l; } else { const f = d / sg.l; head = [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f]; ctx.lineTo(head[0], head[1]); break; } }
+        ctx.stroke(); ctx.shadowBlur = 0;
+        if (head && (this.props.heroAnimation ?? true)) {
+          const gr = ctx.createRadialGradient(head[0], head[1], 0, head[0], head[1], 14);
+          gr.addColorStop(0, C.a3); gr.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(head[0], head[1], 14, 0, 7); ctx.fill();
+          ctx.strokeStyle = C.a3; ctx.lineWidth = 1; ctx.beginPath();
+          for (let i = 0; i < 5; i++) { const an = Math.random() * 6.28, r1 = 3 + Math.random() * 3, r2 = r1 + 3 + Math.random() * 6; ctx.moveTo(head[0] + Math.cos(an) * r1, head[1] + Math.sin(an) * r1); ctx.lineTo(head[0] + Math.cos(an) * r2, head[1] + Math.sin(an) * r2); }
+          ctx.stroke();
+        }
+        label('FLAT PATTERN  ·  t 2.0 mm  ·  ' + Math.round(u * 100) + '%', px, py + ps * 1.6, C.n5);
+        ctx.restore();
+      }
+      // cursor readout
+      if (mouse && (this.props.cursorReadout ?? true) && wide) {
+        ctx.save(); ctx.strokeStyle = C.n6; ctx.globalAlpha = .5; ctx.setLineDash([2, 5]); ctx.lineWidth = 1; ctx.beginPath();
+        ctx.moveTo(0, Math.round(mouse.y) + .5); ctx.lineTo(W, Math.round(mouse.y) + .5); ctx.moveTo(Math.round(mouse.x) + .5, 0); ctx.lineTo(Math.round(mouse.x) + .5, H); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.strokeStyle = C.acc; ctx.strokeRect(mouse.x - 5, mouse.y - 5, 10, 10);
+        label('X ' + mouse.x.toFixed(1) + '   Y ' + (H - mouse.y).toFixed(1), mouse.x + 14, mouse.y - 16, C.a3, 'left');
+        ctx.restore();
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    this.cleanups.push(() => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); hero.removeEventListener('mousemove', mm); hero.removeEventListener('mouseleave', ml); });
+  }
+
+  initTyped() {
+    const words = ['switchgear enclosures', 'industrial cabinets', 'sheet metal assemblies', 'EV charger housings', 'fabrication-ready drawings'];
+    if (this.reduced) return;
+    let wi = 0, ci = words[0].length, del = true, tm;
+    const tick = () => {
+      const el = this.typedRef.current; if (!el) return;
+      const w = words[wi];
+      if (!del) { ci++; el.textContent = w.slice(0, ci); if (ci >= w.length) { del = true; tm = setTimeout(tick, 2000); return; } }
+      else { ci--; el.textContent = w.slice(0, ci); if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
+      tm = setTimeout(tick, del ? 32 : 68);
+    };
+    tm = setTimeout(tick, 2600);
+    this.cleanups.push(() => clearTimeout(tm));
+  }
+
+  initReveal() {
+    const root = this.rootRef.current; if (!root) return;
+    const counts = [...root.querySelectorAll('[data-count]')];
+    const cio = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; cio.unobserve(en.target);
+      const el = en.target, to = +el.dataset.count, t0 = performance.now();
+      const step = now => { const p = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    if (!this.reduced) counts.forEach(el => { el.textContent = '0'; cio.observe(el); });
+    if (!(this.props.revealOnScroll ?? true) || this.reduced) return;
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    const els = [...root.querySelectorAll('[data-reveal]')];
+    els.forEach(el => {
+      const d = (+el.dataset.delay || 0) + 'ms';
+      if (el.dataset.reveal === 'line') { el.style.transform = 'scaleX(0)'; el.style.transformOrigin = 'left'; el.style.transition = `transform 1s ${ease} ${d}`; }
+      else { el.style.opacity = '0'; el.style.transform = 'translateY(28px)'; el.style.transition = `opacity .9s ${ease} ${d}, transform .9s ${ease} ${d}`; }
+    });
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; io.unobserve(en.target);
+      const el = en.target; el.style.opacity = '1'; el.style.transform = 'none';
+      setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 1800);
+    }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(el => io.observe(el));
+    this.cleanups.push(() => { io.disconnect(); cio.disconnect(); });
+  }
+
+  initScroll() {
+    const h = () => {
+      const se = document.scrollingElement || document.documentElement;
+      const top = se.scrollTop, max = se.scrollHeight - window.innerHeight;
+      if (this.progRef.current) this.progRef.current.style.transform = `scaleX(${max > 0 ? top / max : 0})`;
+      const nav = this.navRef.current;
+      if (nav) { const sc = top > 40; nav.style.background = sc ? 'color-mix(in srgb, var(--color-bg) 82%, transparent)' : 'transparent'; nav.style.backdropFilter = sc ? 'blur(12px)' : 'none'; nav.style.boxShadow = sc ? '0 1px 0 var(--color-divider)' : 'none'; }
+      const hc = this.heroContentRef.current;
+      if (hc && !this.reduced) { const k = Math.min(1, top / window.innerHeight); hc.style.transform = `translateY(${top * .22}px)`; hc.style.opacity = String(1 - k * .9); }
+      this.updateWork();
+      const wrap = this.tlRef.current, fill = this.tlFillRef.current;
+      if (wrap && fill) {
+        const line = window.innerHeight * .55, r = wrap.getBoundingClientRect();
+        fill.style.transform = `scaleY(${Math.max(0, Math.min(1, (line - r.top) / r.height))})`;
+        wrap.querySelectorAll('[data-node]').forEach(n => {
+          const lit = n.getBoundingClientRect().top < line;
+          n.style.background = lit ? 'var(--color-accent)' : 'var(--color-bg)';
+          n.style.boxShadow = lit ? '0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent)' : 'none';
+        });
+      }
+    };
+    h();
+    window.addEventListener('scroll', h, { passive: true }); window.addEventListener('resize', h);
+    this.cleanups.push(() => { window.removeEventListener('scroll', h); window.removeEventListener('resize', h); });
+  }
+
+  initMarquee() {
+    let x = 0, raf;
+    const loop = () => {
+      const el = this.marqRef.current;
+      if (el && !this.reduced) { const half = el.scrollWidth / 2; x -= .55 * this.speed(); if (half && -x >= half) x += half; el.style.transform = `translate3d(${x}px,0,0)`; }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    this.cleanups.push(() => cancelAnimationFrame(raf));
+  }
+
+  renderVals() {
+    const open = (src, title, sub) => () => { if (this.dragMoved) return; this.setState({ lb: { src, title, sub } }); };
+    const img = n => `assets/pptx/image${n}.${n === 7 ? 'jpg' : 'png'}`;
+    const projects = [
+      { num: '01', title: 'WHCP Panel Enclosure', sub: 'Panel 331-34-WHCP-001', dwg: 'DWG SK-01', imgs: [6, 5, 7], desc: 'A sheet metal WHCP enclosure with hinged doors, viewing windows, ventilation perforations, internal compartments and lifting lugs — modelled in SOLIDWORKS and detailed for manufacturing.', features: ['Hinged doors', 'Viewing windows', 'Ventilation perforations', 'Internal compartments', 'Lifting lugs'] },
+      { num: '02', title: 'Panel Cabinet & Structural Frame', sub: 'Floor-standing electrical cabinet', dwg: 'DWG SK-02', imgs: [9, 8], desc: 'Floor-standing cabinet on a welded structural frame, with double doors and viewing windows, ventilation louvers, internal mounting plates and lifting eyes.', features: ['Welded frame', 'Double doors', 'Ventilation louvers', 'Mounting plates', 'Lifting eyes'] },
+      { num: '03', title: 'EV Charger Cabinet', sub: 'Charging system enclosure', dwg: 'DWG SK-03', imgs: [11, 10], desc: 'A ventilated sheet metal enclosure for an EV charging system — access doors and front-panel interfaces for electrical components, designed for fabrication from day one.', features: ['Ventilated cabinet', 'Access doors', 'Front-panel interfaces', 'DFM'] },
+      { num: '04', title: 'AC-LDB Panel with Transformer', sub: 'MLDB sheet metal enclosure', dwg: 'DWG SK-04', imgs: [12, 13], desc: 'MLDB enclosures with component mounting arrangements, cable entry provisions and access doors, with 3D models and layouts prepared to support manufacturing.', features: ['Component mounting', 'Cable entry', 'Access doors', 'Engineering layouts'] }
+    ].map(p => ({ ...p, main: img(p.imgs[0]), openMain: open(img(p.imgs[0]), p.title, p.dwg), thumbs: p.imgs.map(n => ({ src: img(n), open: open(img(n), p.title, p.dwg) })) }));
+    const all = [
+      ['WHCP Panel, large', 'Enclosures', 21], ['WHCP Panel, interior', 'Enclosures', 22], ['Canopy Panel', 'Enclosures', 20],
+      ['Cooling Machine', 'Machinery', 15], ['Accumulator Rack', 'Cabinets & racks', 19], ['Chemical Cabinet', 'Cabinets & racks', 18],
+      ['Bookcase', 'Furniture', 17], ['Drawer Table', 'Furniture', 16], ['Shoe Rack', 'Furniture', 14]
+    ].map(([name, cat, n], i) => ({ name, cat, src: img(n), code: 'SK-' + String(i + 5).padStart(2, '0'), open: open(img(n), name, cat) }));
+    const cat = this.state.cat;
+    const products = all.filter(p => cat === 'All' || p.cat === cat).map((p, i) => ({ ...p, delay: (i % 4) * 80 }));
+    const cats = ['All', 'Enclosures', 'Cabinets & racks', 'Machinery', 'Furniture'].map(label => ({
+      label, count: String(label === 'All' ? all.length : all.filter(p => p.cat === label).length).padStart(2, '0'),
+      cls: label === cat ? 'btn btn-primary' : 'btn btn-ghost',
+      select: () => { if (label !== this.state.cat) this.setState({ cat: label }, () => this.animateGrid()); }
+    }));
+    this.projectsData = projects;
+    const lb = this.state.lb || {};
+    return {
+      rootRef: this.rootRef, canvasRef: this.canvasRef, heroRef: this.heroRef, heroContentRef: this.heroContentRef,
+      typedRef: this.typedRef, caretRef: this.caretRef, progRef: this.progRef, navRef: this.navRef,
+      tlRef: this.tlRef, tlFillRef: this.tlFillRef, marqRef: this.marqRef, scanRef: this.scanRef, dotRef: this.dotRef, cueRef: this.cueRef,
+      wide: this.state.wide, narrow: !this.state.wide,
+      lbOpen: !!this.state.lb, lb, closeLb: () => this.setState({ lb: null }),
+      projects, products, cats, ringPrev: () => this.ringStep(-1), ringNext: () => this.ringStep(1), viewerRef: this.viewerRef, prodGridRef: this.prodGridRef,
+      openActive: () => { const p = projects[Math.max(0, this.activeWork)]; this.setState({ lb: { src: p.main, title: p.title, sub: p.dwg } }); },
+      process: [
+        { icon: 'ph ph-lightbulb', title: 'Concept', body: 'Customer spec, sample or sketch' },
+        { icon: 'ph ph-cube', title: '3D model', body: 'Sheet metal, weldments, assemblies' },
+        { icon: 'ph ph-squares-four', title: 'Flat & nest', body: 'Bend allowances, reliefs, nesting' },
+        { icon: 'ph ph-ruler', title: 'Drawings & BOM', body: 'GA, fabrication drawings, revisions' },
+        { icon: 'ph ph-factory', title: 'Fabrication', body: 'Laser, punch, bend, weld, assemble' }
+      ].map((s, i) => ({ ...s, delay: i * 90 })),
+      experience: [
+        { period: 'Dec 2025 — Present', cc: 'KSA', role: 'Mechanical Design Engineer', co: 'ATMATA', loc: 'Jeddah, Saudi Arabia', desc: 'Complex sheet metal components, industrial cabinets and enclosures in SOLIDWORKS — bend allowances, reliefs, flat patterns, BOMs and revision control, working directly with manufacturing.' },
+        { period: 'Oct 2023 — Aug 2025', cc: 'KWT', role: 'Design Engineer', co: 'Kuwait Steel Co.', loc: 'Jahra, Kuwait', desc: 'Developed manufacturing processes and design packages for new and existing steel products, validated against technical and safety standards.' },
+        { period: 'Jan 2022 — Jun 2023', cc: 'UAE', role: 'Design Engineer', co: 'Kleev Middle East FZE', loc: 'Dubai Investment Park, UAE', desc: 'Industrial machinery and fabricated products for domestic and export markets — turning customer samples and prototypes into production-ready GA drawings and BOMs.' },
+        { period: 'Sep 2021 — Dec 2022', cc: 'IND', role: 'Design Engineer', co: 'Avaids Technovator Pvt. Ltd.', loc: 'Manesar, India', desc: 'Electrical control panels, switchgear enclosures and complex sheet metal assemblies, coordinated with laser cutting, CNC punching, bending and assembly.' },
+        { period: 'Oct 2018 — Aug 2021', cc: 'IND', role: 'Design Executive', co: 'Savvak System Pvt. Ltd.', loc: 'Manesar, India', desc: 'Control panels and switchgear enclosures to customer requirements; BOMs, cost estimation and RFQs for quotations and proposals.' },
+        { period: 'Sep 2016 — Sep 2018', cc: 'IND', role: 'Junior Design Engineer', co: 'Sky Max Industry Pvt. Ltd.', loc: 'Manesar, India', desc: 'Flat patterns from finished parts and drawings, optimised nesting layouts and data for precision CNC punching and bending.' }
+      ],
+      tools: ['SOLIDWORKS', 'AutoCAD', 'AMADA AP100', 'Lantek', 'Sheet Metal', 'Weldments', 'PDM', 'Odoo ERP', 'Item24', 'DFM', 'DFMEA', 'MCC / PCC Panels'],
+      skills: [
+        { n: '01', icon: 'ph ph-cube-transparent', title: 'CAD & modelling', delay: 0, items: ['SOLIDWORKS 3D modelling & 2D drafting', 'Sheet metal — flat patterns & fabrication', 'Weldments — frames & cut lists', 'Assemblies & GA drawings', 'AutoCAD', 'Item24 aluminium profile systems'] },
+        { n: '02', icon: 'ph ph-crosshair', title: 'CNC programming', delay: 100, items: ['AMADA AP100 — CNC punching & nesting', 'Lantek — laser cutting & nesting', 'Punching & laser data preparation', 'Production drawing interpretation'] },
+        { n: '03', icon: 'ph ph-files', title: 'Engineering & documentation', delay: 200, items: ['DFM & DFMEA design reviews', 'BOM preparation & management', 'PDM & drawing / revision control', 'Odoo ERP workflows', 'RFQs & technical cost estimation'] }
+      ],
+      certs: [
+        { abbr: 'CSWP', icon: 'ph ph-seal-check', title: 'Certified SOLIDWORKS Professional', issuer: 'Dassault Systèmes', meta1: 'C-FJSY2RB3AX', meta2: 'Nov 2026', href: 'assets/docs/CSWP.pdf', delay: 0 },
+        { abbr: 'CSWA', icon: 'ph ph-seal-check', title: 'Certified SOLIDWORKS Associate', issuer: 'Dassault Systèmes', meta1: 'C-M35XE7DTNS', meta2: 'Nov 2026', href: 'assets/docs/CSWA.pdf', delay: 90 },
+        { abbr: 'CSWA-AM', icon: 'ph ph-printer', title: 'SOLIDWORKS Additive Manufacturing Associate', issuer: 'Dassault Systèmes', meta1: 'C-VPB5UXHZ2F', meta2: 'Nov 2026', href: 'assets/docs/CSWA-AM.pdf', delay: 180 },
+        { abbr: 'B.E.', icon: 'ph ph-graduation-cap', title: 'Bachelor of Engineering — Mechanical', issuer: 'KIOT Kanpur · Dr. A.P.J. Abdul Kalam Technical University', meta1: '2012 — 2016', meta2: 'Apostilled', href: '', delay: 270 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
