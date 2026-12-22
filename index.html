@@ -14,6 +14,7 @@
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
 html { scroll-behavior: smooth; }
+@media (max-width: 820px) { .exp-head { position: static !important; } }
 body { margin: 0; background: var(--color-bg); }
 a { color: var(--color-accent-300); text-decoration: none; }
 a:hover { color: var(--color-accent-200); }
@@ -132,7 +133,7 @@ a:hover { color: var(--color-accent-200); }
   </div>
 </section>
 
-<section id="work" style="padding:clamp(80px,10vw,140px) 0;background:linear-gradient(to bottom, var(--color-bg), color-mix(in srgb, var(--color-surface) 55%, var(--color-bg)) 30%, var(--color-bg))">
+<section id="work" style="padding:clamp(80px,10vw,140px) 0;background:var(--color-bg)">
   <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,5vw,72px)">
       <div style="display:flex;flex-direction:column;gap:18px">
@@ -153,9 +154,9 @@ a:hover { color: var(--color-accent-200); }
               </sc-for>
             </div>
           </div>
-          <div ref="{{ viewerRef }}" onClick="{{ openActive }}" style="position:relative;width:100%;aspect-ratio:4/3;max-height:calc(100vh - 220px);cursor:zoom-in;border-radius:var(--radius-md);overflow:hidden;background:var(--color-neutral-200);box-shadow:var(--shadow-md)">
+          <div ref="{{ viewerRef }}" onClick="{{ openActive }}" style="position:relative;width:100%;aspect-ratio:4/3;max-height:calc(100vh - 220px);cursor:zoom-in;border-radius:var(--radius-md);overflow:hidden;background:#ffffff;box-shadow:var(--shadow-md)">
             <sc-for list="{{ projects }}" as="p" hint-placeholder-count="1">
-              <div data-sheet="" style="position:absolute;inset:0;opacity:0;background:var(--color-neutral-200)">
+              <div data-sheet="" style="position:absolute;inset:0;opacity:0;background:#ffffff">
                 <img src="{{ p.main }}" alt="{{ p.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:40px 36px 56px;mix-blend-mode:multiply">
               </div>
             </sc-for>
@@ -181,7 +182,7 @@ a:hover { color: var(--color-accent-200); }
               </div>
               <div style="display:flex;gap:10px;margin-top:10px">
                 <sc-for list="{{ p.thumbs }}" as="th" hint-placeholder-count="2">
-                  <div onClick="{{ th.open }}" style="width:84px;height:62px;cursor:zoom-in;background:var(--color-neutral-300);border-radius:var(--radius-sm);overflow:hidden;opacity:.85;transition:opacity .3s, transform .3s" style-hover="opacity:1;transform:translateY(-3px)">
+                  <div onClick="{{ th.open }}" style="width:84px;height:62px;cursor:zoom-in;background:#ffffff;border-radius:var(--radius-sm);overflow:hidden;opacity:.85;transition:opacity .3s, transform .3s" style-hover="opacity:1;transform:translateY(-3px)">
                     <img src="{{ th.src }}" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px;mix-blend-mode:multiply">
                   </div>
                 </sc-for>
@@ -196,7 +197,7 @@ a:hover { color: var(--color-accent-200); }
       <div style="display:flex;flex-direction:column;gap:72px">
         <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
           <article style="display:flex;flex-direction:column;gap:20px">
-            <div onClick="{{ p.openMain }}" style="position:relative;cursor:zoom-in;background:var(--color-neutral-200);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-md)">
+            <div onClick="{{ p.openMain }}" style="position:relative;cursor:zoom-in;background:#ffffff;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-md)">
               <img src="{{ p.main }}" alt="{{ p.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24px 24px 40px;mix-blend-mode:multiply">
               <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none"></div>
               <span style="position:absolute;right:8px;bottom:8px;padding:5px 10px;border-top:1px solid var(--color-neutral-400);border-left:1px solid var(--color-neutral-400);font-size:10px;letter-spacing:.1em;color:var(--color-neutral-800)">{{ p.dwg }}</span>
@@ -230,7 +231,7 @@ a:hover { color: var(--color-accent-200); }
         <div style="position:absolute;inset:0;transform-style:preserve-3d">
           <sc-for list="{{ products }}" as="it" hint-placeholder-count="9">
             <figure data-ring-card="" data-tilt="" data-name="{{ it.name }}" data-cat="{{ it.cat }}" style="position:absolute;left:50%;top:46%;width:220px;margin:0;will-change:transform,opacity">
-              <div data-tilt-inner="" onClick="{{ it.open }}" style="position:relative;cursor:zoom-in;aspect-ratio:4/5;background:var(--color-neutral-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 0 0 1px var(--color-accent-700), 0 18px 46px color-mix(in srgb, var(--color-accent) 45%, transparent), 0 0 32px color-mix(in srgb, var(--color-accent) 30%, transparent);will-change:transform" style-hover="box-shadow:0 0 0 1px var(--color-accent), 0 22px 56px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 0 48px color-mix(in srgb, var(--color-accent) 50%, transparent)">
+              <div data-tilt-inner="" onClick="{{ it.open }}" style="position:relative;cursor:zoom-in;aspect-ratio:4/5;background:#ffffff;border-radius:var(--radius-md);overflow:hidden;box-shadow:0 0 0 1px var(--color-accent-700), 0 18px 46px color-mix(in srgb, var(--color-accent) 45%, transparent), 0 0 32px color-mix(in srgb, var(--color-accent) 30%, transparent);will-change:transform" style-hover="box-shadow:0 0 0 1px var(--color-accent), 0 22px 56px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 0 48px color-mix(in srgb, var(--color-accent) 50%, transparent)">
                 <img src="{{ it.src }}" alt="{{ it.name }}" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:34px 20px 24px;mix-blend-mode:multiply;pointer-events:none">
                 <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none"></div>
                 <div style="position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;padding:7px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-700);pointer-events:none"><span>{{ it.code }}</span><span>{{ it.cat }}</span></div>
@@ -255,7 +256,7 @@ a:hover { color: var(--color-accent-200); }
 
 <section id="experience" style="padding:clamp(80px,10vw,140px) 0">
   <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,6vw,96px);align-items:start">
-    <div style="display:flex;flex-direction:column;gap:18px;position:sticky;top:110px">
+    <div class="exp-head" style="display:flex;flex-direction:column;gap:18px;position:sticky;top:110px">
       <div data-reveal="" style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)"><span data-reveal="line" style="width:28px;height:1px;background:var(--color-accent)"></span>03 — Experience</div>
       <h2 data-reveal="" data-delay="80" style="font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-0.03em;margin:0;text-wrap:balance">A decade across four countries.</h2>
       <p data-reveal="" data-delay="160" style="font-size:15px;line-height:1.6;color:var(--color-neutral-400);margin:0;max-width:40ch">From flat patterns and nesting on the punching floor in Manesar to full enclosure design in Jeddah.</p>
@@ -370,7 +371,7 @@ a:hover { color: var(--color-accent-200); }
 <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
   <div onClick="{{ closeLb }}" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:color-mix(in srgb, var(--color-bg) 90%, transparent);backdrop-filter:blur(8px);cursor:zoom-out">
     <figure style="margin:0;width:100%;max-width:1100px;display:flex;flex-direction:column;gap:14px">
-      <div style="position:relative;background:var(--color-neutral-200);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-lg);height:min(76vh, 760px)">
+      <div style="position:relative;background:#ffffff;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-lg);height:min(76vh, 760px)">
         <img src="{{ lb.src }}" alt="{{ lb.title }}" style="width:100%;height:100%;object-fit:contain;padding:28px;mix-blend-mode:multiply">
         <div style="position:absolute;inset:8px;border:1px solid var(--color-neutral-400);border-radius:4px;pointer-events:none"></div>
       </div>
@@ -486,8 +487,9 @@ class Component extends DCLogic {
       raf = requestAnimationFrame(frame);
       const dt = Math.min(50, now - last) / 16.67; last = now;
       const cards = [...st.querySelectorAll('[data-ring-card]')], n = cards.length; if (!n) return;
-      const W = st.clientWidth, cw = Math.max(150, Math.min(220, W * .3)), step = 360 / n;
-      const R = n === 1 ? 0 : Math.min(W * .4, Math.max(cw * .9, cw * .6 / Math.tan(Math.PI / n)));
+      const W = st.clientWidth, Rmax = W * .42, step = 360 / n;
+      const cw = n === 1 ? Math.min(220, W * .3) : Math.max(110, Math.min(220, W * .3, 2 * Math.PI * Rmax / (n * 1.1)));
+      const R = n === 1 ? 0 : n === 2 ? cw * .9 : Math.max(cw * .9, 1.05 * cw / Math.sin(2 * Math.PI / n));
       st.style.height = Math.round(cw * 1.25 + 150) + 'px';
       if (this.ringKick) { vel += this.ringKick; this.ringKick = 0; this.ringTarget = null; }
       if (!drag) {
@@ -748,13 +750,17 @@ class Component extends DCLogic {
       { num: '04', title: 'AC-LDB Panel with Transformer', sub: 'MLDB sheet metal enclosure', dwg: 'DWG SK-04', imgs: [12, 13], desc: 'MLDB enclosures with component mounting arrangements, cable entry provisions and access doors, with 3D models and layouts prepared to support manufacturing.', features: ['Component mounting', 'Cable entry', 'Access doors', 'Engineering layouts'] }
     ].map(p => ({ ...p, main: img(p.imgs[0]), openMain: open(img(p.imgs[0]), p.title, p.dwg), thumbs: p.imgs.map(n => ({ src: img(n), open: open(img(n), p.title, p.dwg) })) }));
     const all = [
-      ['WHCP Panel, large', 'Enclosures', 21], ['WHCP Panel, interior', 'Enclosures', 22], ['Canopy Panel', 'Enclosures', 20],
-      ['Cooling Machine', 'Machinery', 15], ['Accumulator Rack', 'Cabinets & racks', 19], ['Chemical Cabinet', 'Cabinets & racks', 18],
-      ['Bookcase', 'Furniture', 17], ['Drawer Table', 'Furniture', 16], ['Shoe Rack', 'Furniture', 14]
-    ].map(([name, cat, n], i) => ({ name, cat, src: img(n), code: 'SK-' + String(i + 5).padStart(2, '0'), open: open(img(n), name, cat) }));
+      ['WHCP Panel, large', 'Enclosures', img(21)], ['WHCP Panel, interior', 'Enclosures', img(22)], ['Canopy Panel', 'Enclosures', img(20)],
+      ['Cooling Machine', 'Machinery', img(15)], ['Accumulator Rack', 'Cabinets & racks', img(19)], ['Chemical Cabinet', 'Cabinets & racks', img(18)],
+      ['Bookcase', 'Furniture', img(17)], ['Drawer Table', 'Furniture', img(16)], ['Shoe Rack', 'Furniture', img(14)],
+      ['Item24 Workbench A', 'Workbenches', 'assets/products/workbench-a.jpg'], ['Item24 Workbench B', 'Workbenches', 'assets/products/workbench-b.jpg'],
+      ['Storage Rack', 'Cabinets & racks', 'assets/products/storage-rack.jpg'], ['Locker Unit', 'Cabinets & racks', 'assets/products/locker-unit.jpg'],
+      ['Switchgear Panel', 'Enclosures', 'assets/products/switchgear-panel.jpg'], ['Industrial Control Panel', 'Enclosures', 'assets/products/control-panel.jpg'],
+      ['Wall Cladding Panel', 'Decor & cladding', 'assets/products/wall-cladding.jpg'], ['Geometric Metal Wall Decor', 'Decor & cladding', 'assets/products/geometric-decor.jpg']
+    ].map(([name, cat, src], i) => ({ name, cat, src, code: 'SK-' + String(i + 5).padStart(2, '0'), open: open(src, name, cat) }));
     const cat = this.state.cat;
     const products = all.filter(p => cat === 'All' || p.cat === cat).map((p, i) => ({ ...p, delay: (i % 4) * 80 }));
-    const cats = ['All', 'Enclosures', 'Cabinets & racks', 'Machinery', 'Furniture'].map(label => ({
+    const cats = ['All', 'Enclosures', 'Cabinets & racks', 'Machinery', 'Furniture', 'Workbenches', 'Decor & cladding'].map(label => ({
       label, count: String(label === 'All' ? all.length : all.filter(p => p.cat === label).length).padStart(2, '0'),
       cls: label === cat ? 'btn btn-primary' : 'btn btn-ghost',
       select: () => { if (label !== this.state.cat) this.setState({ cat: label }, () => this.animateGrid()); }
